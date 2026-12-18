@@ -1,5 +1,5 @@
 context:
-  version: "8.5.13"
+  version: "8.5.14"
 
 package:
   name: php
@@ -7,14 +7,14 @@ package:
 
 source:
   url: https://www.php.net/distributions/php-${{ version }}.tar.gz
-  sha256: 3aeb20a7e667e197929747f76047409196f91f0172357439319cba344df8b3e1
+  sha256: d8dc44125cc86137dbd5d8fa15852ecf319705c07d67ee8068656ee385742ca1
   patches:
     - if: win
       then:
         - patches/0001-win-iconv-compat.patch
 
 build:
-  number: 3
+  number: 0
 
 requirements:
   build:
