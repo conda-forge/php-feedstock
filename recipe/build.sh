@@ -18,6 +18,12 @@ rm ext/sockets/tests/socket_sendto_zerocopy.phpt
 # "no ini file" sub-invocation in this test still loads tmp-php.ini. Known
 # upstream test issue: https://github.com/php/php-src/issues/25237
 rm ext/standard/tests/ini_info/php_ini_loaded_file.phpt
+# New OPcache stress test (GH-24319, PHP 8.6.1 / 8.5.14): 8 forked readers race
+# over 20000 files under a 60s watchdog. It fails on the slow osx-64 CI runners
+# and passes on linux and osx-arm64, so only skip it there.
+if [[ "${target_platform}" == "osx-64" ]]; then
+    rm ext/opcache/tests/gh24319_001.phpt
+fi
 
 # skip flaky test at TravisCI
 # https://github.com/php/php-src/blob/b9f4fb8aefaeb3802d6f79f6aad7029b63e488a2/ext/standard/tests/file/disk_free_space_basic.phpt#L5
