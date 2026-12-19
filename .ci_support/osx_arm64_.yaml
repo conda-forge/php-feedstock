@@ -25,7 +25,7 @@ gettext:
 gmp:
 - '6'
 icu:
-- '78'
+- '79'
 libiconv:
 - '1'
 libpq:
